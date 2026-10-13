@@ -98,7 +98,7 @@
     const o = opcoes || {};
     if (fotoResolvida[p.id] === 'svg') return Art.produto(p, { espelhar: o.espelhar });
     const fontes = fotoResolvida[p.id] ? [fotoResolvida[p.id]] : Core.fontesFoto(p.id, linksFoto(p.id));
-    return '<img class="foto-produto' + (o.espelhar ? ' espelhada' : '') + '" src="' + esc(fontes[0]) + '" data-id="' + p.id +
+    return '<img class="foto-produto' + (p.fotoCheia ? ' foto-cheia' : '') + (o.espelhar ? ' espelhada' : '') + '" src="' + esc(fontes[0]) + '" data-id="' + p.id +
       '" data-resto="' + esc(fontes.slice(1).join('|')) + '"' + (o.espelhar ? ' data-espelhar="1"' : '') +
       ' alt="' + esc(p.nome + ' ' + p.cor) + '" loading="' + (o.carregarJa ? 'eager' : 'lazy') + '" decoding="async">';
   }

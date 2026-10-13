@@ -9,7 +9,7 @@
 ## Antes de começar (checklist)
 
 - [ ] Abrir o `index.html` no navegador (Chrome ou Edge) e apertar **F11** para tela cheia.
-- [ ] Conferir em **Fotos dos produtos** (rodapé) se todos os produtos estão com foto.
+- [ ] (Opcional) Conferir em **Fotos dos produtos** (rodapé) se aparece "30 de 30 produtos com foto".
 - [ ] Zerar a demonstração: **Laboratório › Segurança › "Apagar todos os meus dados"** (limpa carrinho, favoritos e Modo Etec).
 - [ ] Testar a internet calculando um frete com o CEP `01001-000`. Sem internet, o site continua funcionando — o frete é estimado pela região do CEP.
 - [ ] Deixar à mão os dados de teste:

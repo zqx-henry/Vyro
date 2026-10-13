@@ -1,7 +1,10 @@
 FOTOS DOS PRODUTOS
 ==================
 
-Salve aqui as fotos dos produtos, com o nome exato mostrado na página
+As 30 fotos já estão nesta pasta (origem: ferramentas/fontes-fotos.json).
+Para trocar uma foto, salve a nova com o MESMO nome do arquivo antigo.
+
+Para adicionar fotos novas, use o nome exato mostrado na página
 "Fotos dos produtos" do site (index.html#/fotos). Exemplos:
 
   air-max-plus-deadpool.jpg

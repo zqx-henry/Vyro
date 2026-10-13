@@ -14,18 +14,16 @@ Tudo foi montado seguindo o **Plano de Curso nº 560 do Centro Paula Souza** (3 
 ## Fotos dos produtos
 
 O catálogo tem 30 produtos Nike reais (TN "Deadpool", TN Patta "Barcelona", 95 Corteiz "Honey Black",
-95 "Neon", Shox TL, AF1 NOCTA, Dunk "Panda", Nike Tech Fleece, NOCTA, Club, Dri-FIT...).
-Cada produto procura sua foto na pasta **`img/produtos/`**; sem foto, aparece uma ilustração.
+95 "Neon", Shox TL, AF1 NOCTA, Dunk "Panda", Nike Tech Fleece, NOCTA, Club, Dri-FIT...),
+**todos já com foto** na pasta **`img/produtos/`** (funciona sem internet).
 
-Para colocar as fotos, abra o site e vá em **Fotos dos produtos** (link no rodapé ou `index.html#/fotos`):
-
-1. **Buscar foto** abre o Google Imagens com o nome e o código do modelo.
-2. Botão direito na foto → **Salvar imagem como…** → salve em `img/produtos` com o nome indicado
-   (ex.: `air-max-plus-deadpool.jpg`). Pode ser `.jpg`, `.png` ou `.webp`.
-3. Aperte **F5**. A página mostra quantos produtos já têm foto.
-
-Para levar as fotos para a escola, copie a pasta inteira do projeto (com `img/produtos`) para um pen drive,
-ou envie as imagens para a pasta `img/produtos` do repositório pelo GitHub (**Add file → Upload files**).
+- As fotos vieram da API pública de produtos da Nike (fotos oficiais) e do StockX, e foram padronizadas
+  (fundo branco, recorte e margem iguais) pelo script `ferramentas/baixar_fotos.py`.
+  A origem de cada foto está em `ferramentas/fontes-fotos.json`.
+- Para **trocar uma foto**, salve outra imagem em `img/produtos` com o mesmo nome
+  (ex.: `air-max-plus-deadpool.jpg`), ou use a página **Fotos dos produtos** (rodapé → `index.html#/fotos`),
+  que tem o botão **Buscar foto** e mostra se cada produto está com foto.
+- Se alguma foto faltar, o site mostra uma ilustração em SVG no lugar (nunca uma imagem quebrada).
 
 ---
 
@@ -121,6 +119,7 @@ css/style.css           → identidade visual e layout responsivo
 js/data.js              → catálogo (30 produtos Nike, estoque por tamanho)
 js/fotos.js             → links opcionais de fotos (gerado na página #/fotos)
 img/produtos/           → fotos dos produtos (uma por produto, nome = id)
+ferramentas/            → script que baixou e padronizou as fotos + origem de cada uma
 js/core.js              → regras de negócio puras (carrinho, frete, validações)
 js/art.js               → ilustrações SVG usadas quando falta a foto
 js/store.js             → estado + LocalStorage

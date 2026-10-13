@@ -212,6 +212,13 @@ code, pre { font-family: var(--fonte-mono); }
 /* Fotos dos produtos: o fundo branco da foto "some" no cinza do card (multiply) */
 .foto-produto { display: block; max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .foto-produto.espelhada { transform: scaleX(-1); }
+/* Fotos de catálogo com modelo (roupas): mantêm o fundo do estúdio e preenchem o quadro */
+.foto-produto.foto-cheia { mix-blend-mode: normal; object-fit: cover; object-position: center 22%; }
+.card-imagem .foto-produto.foto-cheia, .galeria-principal .foto-produto.foto-cheia, .galeria-miniaturas .foto-produto.foto-cheia,
+.banner-foto .foto-produto.foto-cheia, .sugestoes .mini .foto-produto.foto-cheia { width: 100%; height: 100%; }
+.galeria-miniaturas button:has(.foto-cheia) { padding: 0; }
+.categoria-foto .foto-produto.foto-cheia { width: auto; height: 100%; aspect-ratio: 1 / 1; border-radius: 10px; }
+.card-produto:hover .card-imagem .foto-produto.foto-cheia { transform: scale(1.04); }
 
 /* Categorias */
 .grade-categorias { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
