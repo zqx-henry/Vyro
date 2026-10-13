@@ -1,0 +1,13 @@
+{
+  "name": "vyro-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VYRO Store — loja de sneakers fictícia, projeto de exemplo do curso Técnico em Desenvolvimento de Sistemas (Visita Etec).",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/run.js && node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
