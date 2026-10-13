@@ -593,7 +593,7 @@
         '<div class="caixa-lab"><h3>Glossário inglês → português</h3><div class="glossario">' +
         TERMOS.map(function (t) { return '<div class="termo"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>'; }).join('') + '</div></div>' +
         '<div class="caixa-lab"><h3>Rodando o projeto pelo terminal</h3><div class="terminal">' +
-        [['git clone https://github.com/zqx-henry/Vyro.git', 'Clonando em \'Vyro\'...'], ['cd Vyro', ''], ['npm test', '39 passaram, 0 falharam'], ['npm start', 'VYRO API rodando em http://localhost:3000'],
+        [['git clone https://github.com/zqx-henry/Vyro.git', 'Clonando em \'Vyro\'...'], ['cd Vyro', ''], ['npm test', '41 passaram, 0 falharam'], ['npm start', 'VYRO API rodando em http://localhost:3000'],
           ['ping viacep.com.br', 'Resposta de viacep.com.br: tempo=18ms'], ['ls  (Windows: dir)', 'css  database  docs  embarcados  js  server  tests  index.html']].map(function (c) {
           return '<span><span class="prompt">$</span> ' + esc(c[0]) + '</span>' + (c[1] ? '<span class="saida">' + esc(c[1]) + '</span>' : '');
         }).join('') + '</div><p class="muted" style="font-size:.86rem">Documentação do projeto (README, requisitos e roteiro de apresentação) na pasta <code class="lima">/docs</code> — redação técnica é conteúdo de Linguagem, Trabalho e Tecnologia.</p></div>';

@@ -7,8 +7,25 @@ A ideia: o visitante navega por uma loja que parece de verdade (vitrines, produt
 e, ao ligar o **Modo Etec**, vê em cada parte da página **qual matéria do curso ensina aquilo**.
 Tudo foi montado seguindo o **Plano de Curso nº 560 do Centro Paula Souza** (3 módulos, 1.200 horas).
 
-> ⚠️ Projeto educacional. A VYRO é uma loja independente e imaginária, **não é um site oficial da Nike**,
-> não vende nada e não faz cobranças. Os tênis são ilustrações em SVG desenhadas pelo próprio projeto.
+> ⚠️ Projeto educacional para apresentação escolar. A VYRO é uma loja independente e imaginária,
+> **não é um site oficial da Nike**, não vende nada e não faz cobranças. As fotos dos produtos são usadas
+> só na apresentação, sem fins comerciais — **mantenha o repositório privado e não publique o site.**
+
+## Fotos dos produtos
+
+O catálogo tem 30 produtos Nike reais (TN "Deadpool", TN Patta "Barcelona", 95 Corteiz "Honey Black",
+95 "Neon", Shox TL, AF1 NOCTA, Dunk "Panda", Nike Tech Fleece, NOCTA, Club, Dri-FIT...).
+Cada produto procura sua foto na pasta **`img/produtos/`**; sem foto, aparece uma ilustração.
+
+Para colocar as fotos, abra o site e vá em **Fotos dos produtos** (link no rodapé ou `index.html#/fotos`):
+
+1. **Buscar foto** abre o Google Imagens com o nome e o código do modelo.
+2. Botão direito na foto → **Salvar imagem como…** → salve em `img/produtos` com o nome indicado
+   (ex.: `air-max-plus-deadpool.jpg`). Pode ser `.jpg`, `.png` ou `.webp`.
+3. Aperte **F5**. A página mostra quantos produtos já têm foto.
+
+Para levar as fotos para a escola, copie a pasta inteira do projeto (com `img/produtos`) para um pen drive,
+ou envie as imagens para a pasta `img/produtos` do repositório pelo GitHub (**Add file → Upload files**).
 
 ---
 
@@ -49,7 +66,7 @@ Em **Settings → Pages**, escolha a branch e a pasta `/ (root)`.
 ## Roteiro rápido para apresentar
 
 1. **Página inicial** → mostre o carrossel, as categorias e os lançamentos.
-2. Abra o **Nike Air Max Plus TN "Sunset"**, escolha um tamanho, calcule o frete e **adicione ao carrinho**.
+2. Abra o **Nike Air Max Plus TN "Deadpool"**, escolha um tamanho, calcule o frete e **adicione ao carrinho**.
 3. No carrinho use o cupom **`VISITAETEC`** (15% OFF) e clique em **Baixar orçamento** (abre no Excel).
 4. **Finalize a compra** com CPF de teste `529.982.247-25` e cartão de teste `4111 1111 1111 1111`.
 5. Na confirmação, mostre os **bastidores**: o JSON enviado à API e o SQL gravado no banco.
@@ -70,7 +87,7 @@ Roteiro completo, com falas e perguntas frequentes: [`docs/roteiro-apresentacao.
 | I.2 | Programação e Algoritmos | CPF (teste de mesa), Luhn, parcelas, cupons, Bubble Sort animado — `js/core.js` |
 | I.3 | Banco de Dados I | Modelo E-R normalizado e DDL — `database/vyro.sql` |
 | I.4 | Ética e Cidadania Organizacional | Aviso LGPD, direito de arrependimento (CDC art. 49), aviso de loja fictícia |
-| I.5 | Design Digital | Identidade visual, logotipo e tênis desenhados em SVG — `js/art.js` |
+| I.5 | Design Digital | Identidade visual, logotipo, fotos (bitmap) e ilustrações de reserva em SVG — `js/art.js` |
 | I.6 | Programação Web I | HTML5, CSS Grid/Flexbox, DOM, eventos, `fetch` + JSON, LocalStorage |
 | I.7 | Fundamentos da Informática | Comandos de terminal (git, npm, ping) |
 | I.8 | Operação de Software Aplicativo | Exportar o carrinho para planilha (CSV) |
@@ -89,7 +106,7 @@ Roteiro completo, com falas e perguntas frequentes: [`docs/roteiro-apresentacao.
 | III.4 | Programação de Aplicativos Mobile II | Manifesto PWA, recursos do aparelho |
 | III.5 | Programação Web III | A loja é uma **SPA** com roteador próprio — `js/app.js` |
 | III.6 | Linguagem, Trabalho e Tecnologia | README, requisitos e roteiro de apresentação |
-| III.7 | Desenvolvimento de Sistemas II | 39 testes unitários + 7 testes de integração |
+| III.7 | Desenvolvimento de Sistemas II | 41 testes unitários + 7 testes de integração |
 | III.8 | Desenvolvimento do TCC | Processo completo: Kanban → código → GitHub |
 
 ---
@@ -101,9 +118,11 @@ index.html              → "casca" da aplicação (cabeçalho, rodapé, Modo Et
 iniciar.bat / .sh       → liga o localhost com um clique
 manifest.webmanifest    → permite instalar como app (PWA)
 css/style.css           → identidade visual e layout responsivo
-js/data.js              → catálogo (24 produtos, estoque por tamanho)
+js/data.js              → catálogo (30 produtos Nike, estoque por tamanho)
+js/fotos.js             → links opcionais de fotos (gerado na página #/fotos)
+img/produtos/           → fotos dos produtos (uma por produto, nome = id)
 js/core.js              → regras de negócio puras (carrinho, frete, validações)
-js/art.js               → ilustrações SVG dos produtos geradas por código
+js/art.js               → ilustrações SVG usadas quando falta a foto
 js/store.js             → estado + LocalStorage
 js/app.js               → roteador SPA e páginas da loja
 js/curso.js             → conteúdo do plano de curso e textos do Modo Etec

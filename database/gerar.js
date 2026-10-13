@@ -11,6 +11,12 @@ const fs = require('fs');
 const path = require('path');
 const dados = require('../js/data.js');
 
+// Pedido de exemplo calculado a partir do catálogo (cupom VISITAETEC de 15%, pagamento no Pix)
+const exemplo = dados.produtos[1];
+const exTamanho = String(exemplo.tamanhos.find((t) => exemplo.estoque[t] > 0));
+const exDesconto = Math.round(exemplo.preco * 0.15 * 100) / 100;
+const exTotal = Math.round((exemplo.preco - exDesconto) * 100) / 100;
+
 const q = (v) => (v === null || v === undefined ? 'NULL' : "'" + String(v).replace(/'/g, "''") + "'");
 const n = (v) => (v === null || v === undefined ? 'NULL' : Number(v).toFixed(2));
 
@@ -148,14 +154,14 @@ INSERT INTO cliente (id, nome, email, cpf_mascarado) VALUES
 -- ---------------------------------------------------------------------
 START TRANSACTION;
   INSERT INTO pedido (numero, cliente_id, subtotal, desconto, frete, total, forma_pagamento)
-    VALUES ('VY261013-0001', 1, 1299.99, 194.99, 0.00, 1105.00, 'pix');
+    VALUES ('VY261013-0001', 1, ${n(exemplo.preco)}, ${n(exDesconto)}, 0.00, ${n(exTotal)}, 'pix');
   SET @pedido_id = LAST_INSERT_ID();
 
   INSERT INTO item_pedido (pedido_id, produto_id, tamanho, quantidade, preco_unitario)
-    SELECT @pedido_id, id, '40', 1, preco FROM produto WHERE sku = 'VY-0002';
+    SELECT @pedido_id, id, ${q(exTamanho)}, 1, preco FROM produto WHERE sku = ${q(exemplo.sku)};
 
   UPDATE estoque SET quantidade = quantidade - 1
-   WHERE produto_id = (SELECT id FROM produto WHERE sku = 'VY-0002') AND tamanho = '40'
+   WHERE produto_id = (SELECT id FROM produto WHERE sku = ${q(exemplo.sku)}) AND tamanho = ${q(exTamanho)}
      AND quantidade > 0;
   -- Se o UPDATE não alterar nenhuma linha (sem estoque), a aplicação executa ROLLBACK.
 COMMIT;
@@ -255,9 +261,9 @@ db.produtos.find(
 // READ: produtos com o tamanho 40 disponível
 db.produtos.find({ estoque: { $elemMatch: { tamanho: '40', qtd: { $gt: 0 } } } }, { _id: 0, nome: 1, cor: 1 });
 
-// UPDATE: vendeu um par do tamanho 40 do VY-0002 (operador posicional $)
+// UPDATE: vendeu um par do tamanho ${exTamanho} do ${exemplo.sku} (operador posicional $)
 db.produtos.updateOne(
-  { sku: 'VY-0002', estoque: { $elemMatch: { tamanho: '40', qtd: { $gt: 0 } } } },
+  { sku: '${exemplo.sku}', estoque: { $elemMatch: { tamanho: '${exTamanho}', qtd: { $gt: 0 } } } },
   { $inc: { 'estoque.$.qtd': -1 } }
 );
 

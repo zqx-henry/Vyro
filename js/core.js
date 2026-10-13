@@ -358,6 +358,24 @@
     }).join('\r\n');
   }
 
+  // ================= Fotos dos produtos =================
+  const EXTENSOES_FOTO = ['jpg', 'png', 'webp', 'jpeg', 'avif'];
+
+  /**
+   * Ordem em que o site tenta carregar a foto de um produto:
+   *  1) link colado na página #/fotos (fica só neste navegador);
+   *  2) link salvo no arquivo js/fotos.js (vai junto com o projeto);
+   *  3) arquivo na pasta img/produtos/ com o id do produto (funciona sem internet).
+   * Se nenhuma carregar, a tela mostra a ilustração SVG (plano B).
+   */
+  function fontesFoto(id, links) {
+    const l = links || {};
+    const fontes = [];
+    [l.navegador, l.projeto].forEach(function (u) { if (u && fontes.indexOf(u) === -1) fontes.push(u); });
+    EXTENSOES_FOTO.forEach(function (ext) { fontes.push('img/produtos/' + id + '.' + ext); });
+    return fontes;
+  }
+
   function gerarNumeroPedido(data) {
     const d = data || new Date();
     const base = d.getFullYear().toString().slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
@@ -373,6 +391,6 @@
     validarCPF: validarCPF, formatarCPF: formatarCPF, validarCartao: validarCartao, validarEmail: validarEmail,
     forcaSenha: forcaSenha, aplicarCupom: aplicarCupom, tamanhoPorPe: tamanhoPorPe,
     filtrarProdutos: filtrarProdutos, ordenarProdutos: ordenarProdutos, bubbleSortPassos: bubbleSortPassos,
-    Carrinho: Carrinho, carrinhoParaCSV: carrinhoParaCSV, gerarNumeroPedido: gerarNumeroPedido,
+    Carrinho: Carrinho, carrinhoParaCSV: carrinhoParaCSV, gerarNumeroPedido: gerarNumeroPedido, fontesFoto: fontesFoto,
   };
 });

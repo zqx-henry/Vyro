@@ -83,6 +83,47 @@
   function nomeLinha(id) { const l = DADOS.linhas.find(function (x) { return x.id === id; }); return l ? l.nome : id; }
   function nomeCategoria(id) { const c = DADOS.categorias.find(function (x) { return x.id === id; }); return c ? c.nome : id; }
 
+  // ======================================================================
+  // Fotos dos produtos (com plano B em SVG)
+  // ======================================================================
+  const fotoResolvida = {}; // id -> endereço que carregou, ou 'svg'
+
+  function linksFoto(id) {
+    const coladas = Store.armazenamento.ler('fotos', {});
+    return { navegador: coladas[id] || null, projeto: (root.VYRO_FOTOS || {})[id] || null };
+  }
+
+  /** Foto do produto; se nenhuma fonte carregar, vira a ilustração SVG. */
+  function midia(p, opcoes) {
+    const o = opcoes || {};
+    if (fotoResolvida[p.id] === 'svg') return Art.produto(p, { espelhar: o.espelhar });
+    const fontes = fotoResolvida[p.id] ? [fotoResolvida[p.id]] : Core.fontesFoto(p.id, linksFoto(p.id));
+    return '<img class="foto-produto' + (o.espelhar ? ' espelhada' : '') + '" src="' + esc(fontes[0]) + '" data-id="' + p.id +
+      '" data-resto="' + esc(fontes.slice(1).join('|')) + '"' + (o.espelhar ? ' data-espelhar="1"' : '') +
+      ' alt="' + esc(p.nome + ' ' + p.cor) + '" loading="' + (o.carregarJa ? 'eager' : 'lazy') + '" decoding="async">';
+  }
+
+  function avisarFoto(id, fonte) {
+    document.dispatchEvent(new CustomEvent('vyro:foto', { detail: { id: id, fonte: fonte } }));
+  }
+  // Ouvintes globais na fase de captura, porque load/error de <img> não "borbulham".
+  document.addEventListener('load', function (e) {
+    const img = e.target;
+    if (!img.classList || !img.classList.contains('foto-produto')) return;
+    fotoResolvida[img.dataset.id] = img.getAttribute('src');
+    avisarFoto(img.dataset.id, img.getAttribute('src'));
+  }, true);
+  document.addEventListener('error', function (e) {
+    const img = e.target;
+    if (!img.classList || !img.classList.contains('foto-produto')) return;
+    const resto = img.dataset.resto ? img.dataset.resto.split('|') : [];
+    if (resto.length) { img.dataset.resto = resto.slice(1).join('|'); img.src = resto[0]; return; }
+    const p = produtoPorId(img.dataset.id);
+    fotoResolvida[img.dataset.id] = 'svg';
+    if (p) img.outerHTML = Art.produto(p, { espelhar: img.dataset.espelhar === '1' });
+    avisarFoto(img.dataset.id, 'svg');
+  }, true);
+
   function selos(p) {
     let s = '';
     const d = Core.percentualDesconto(p.precoAntigo, p.preco);
@@ -100,7 +141,7 @@
     const fav = Store.favoritos.has(p.id);
     const parc = Core.parcelamento(p.preco);
     return '<article class="card-produto">' +
-      '<a href="#/produto/' + p.id + '" class="card-imagem" aria-label="' + esc(p.nome + ' ' + p.cor) + '"><span class="selos">' + selos(p) + '</span>' + Art.produto(p) + '</a>' +
+      '<a href="#/produto/' + p.id + '" class="card-imagem" aria-label="' + esc(p.nome + ' ' + p.cor) + '"><span class="selos">' + selos(p) + '</span>' + midia(p) + '</a>' +
       '<button class="btn-fav' + (fav ? ' ativo' : '') + '" data-action="fav" data-id="' + p.id + '" aria-pressed="' + fav + '" aria-label="Favoritar ' + esc(p.nome) + '">' + icone('coracao') + '</button>' +
       '<a href="#/produto/' + p.id + '" class="card-info">' +
       '<span class="card-linha">' + nomeLinha(p.linha) + '</span>' +
@@ -313,10 +354,10 @@
   function viewHome() {
     const p = produtoPorId;
     const slides = [
-      { etiqueta: 'Novidades toda semana', titulo: 'Seu próximo <span class="marca-texto">Nike</span> está aqui.', texto: 'Air Max TN, Air Max 95, Shox, Air Force 1 e Dunk com entrega para todo o Brasil e 10x sem juros.', produto: p('air-max-plus-tn-preto-volt'), botoes: '<a class="btn btn-lima" href="#/produtos?tag=lancamento">Ver lançamentos</a><a class="btn btn-contorno-claro" href="#/produtos?tag=oferta">Ofertas</a>' },
-      { etiqueta: 'Lançamento', titulo: 'Shox TL: as colunas <span class="lima">voltaram.</span>', texto: 'O amortecimento com efeito mola que marcou os anos 2000, agora na VYRO.', produto: p('shox-tl-preto'), botoes: '<a class="btn btn-lima" href="#/produtos?linha=shox">Comprar Shox</a>' },
-      { etiqueta: 'Mais vendido', titulo: 'TN Sunset. <span class="lima">O pôr do sol</span> das ruas.', texto: 'O degradê mais desejado do Air Max Plus. Estoque limitado em todas as numerações.', produto: p('air-max-plus-tn-sunset'), botoes: '<a class="btn btn-lima" href="#/produto/air-max-plus-tn-sunset">Comprar agora</a>', classe: 'slide-roxo' },
-      { etiqueta: 'Visita Etec', titulo: 'Este site foi feito no <span class="lima">curso técnico.</span>', texto: 'A VYRO é um projeto de exemplo do curso Técnico em Desenvolvimento de Sistemas da Etec Fernando Prestes. Ligue o Modo Etec e veja o que se aprende em cada parte.', produto: p('air-force-1-low-vyro-lime'), botoes: '<a class="btn btn-lima" href="#/curso">Conhecer o curso</a><button class="btn btn-contorno-claro" data-action="modo-etec">Ligar Modo Etec</button>' },
+      { etiqueta: 'Novidades toda semana', titulo: 'Seu próximo <span class="marca-texto">Nike</span> está aqui.', texto: 'Air Max TN, Air Max 95, Shox, Air Force 1 e Dunk com entrega para todo o Brasil e 10x sem juros.', produto: p('air-max-plus-deadpool'), botoes: '<a class="btn btn-lima" href="#/produtos?tag=lancamento">Ver lançamentos</a><a class="btn btn-contorno-claro" href="#/produtos?tag=oferta">Ofertas</a>' },
+      { etiqueta: 'Lançamento', titulo: 'Shox TL: as colunas <span class="lima">voltaram.</span>', texto: 'O amortecimento com efeito mola que marcou os anos 2000, agora na VYRO.', produto: p('shox-tl-black'), botoes: '<a class="btn btn-lima" href="#/produtos?linha=shox">Comprar Shox</a>' },
+      { etiqueta: 'Collab', titulo: 'Corteiz x Air Max 95 <span class="lima">"Honey Black".</span>', texto: 'Preto com detalhes em amarelo-mel: um dos 95 mais disputados dos últimos anos. Também temos o TN "Deadpool" e o TN Patta "Barcelona".', produto: p('air-max-95-corteiz-honey-black'), botoes: '<a class="btn btn-lima" href="#/produto/air-max-95-corteiz-honey-black">Comprar agora</a><a class="btn btn-contorno-claro" href="#/produtos?linha=air-max">Ver Air Max</a>', classe: 'slide-mel' },
+      { etiqueta: 'Visita Etec', titulo: 'Este site foi feito no <span class="lima">curso técnico.</span>', texto: 'A VYRO é um projeto de exemplo do curso Técnico em Desenvolvimento de Sistemas da Etec Fernando Prestes. Ligue o Modo Etec e veja o que se aprende em cada parte.', produto: p('air-force-1-07-white'), botoes: '<a class="btn btn-lima" href="#/curso">Conhecer o curso</a><button class="btn btn-contorno-claro" data-action="modo-etec">Ligar Modo Etec</button>' },
     ];
     const htmlSlides = slides.map(function (s, i) {
       const tag = i === 0 ? 'h1' : 'h2';
@@ -324,18 +365,18 @@
         '<span class="slide-fundo-texto" aria-hidden="true">VYRO</span>' +
         '<div class="container slide-grade"><div><span class="etiqueta">' + s.etiqueta + '</span>' +
         '<' + tag + ' class="titulo-display">' + s.titulo + '</' + tag + '><p>' + s.texto + '</p><div class="slide-botoes">' + s.botoes + '</div></div>' +
-        '<div class="slide-arte">' + Art.produto(s.produto) + '</div></div></div>';
+        '<div class="slide-arte"><div class="palco">' + midia(s.produto, { carregarJa: true }) + '</div></div></div></div>';
     }).join('');
 
     const categorias = [
-      { nome: 'Air Max', sub: 'TN, 95, 90 e 97', link: '#/produtos?linha=air-max', prod: p('air-max-95-neon') },
-      { nome: 'Shox', sub: 'TL e R4', link: '#/produtos?linha=shox', prod: p('shox-r4-preto-vermelho') },
-      { nome: 'Air Force 1', sub: 'O clássico', link: '#/produtos?linha=air-force-1', prod: p('air-force-1-07-branco') },
+      { nome: 'Air Max', sub: 'TN, 95, 90 e 97', link: '#/produtos?linha=air-max', prod: p('air-max-95-og-neon') },
+      { nome: 'Shox', sub: 'TL e R4', link: '#/produtos?linha=shox', prod: p('shox-tl-white-silver') },
+      { nome: 'Air Force 1', sub: 'O clássico', link: '#/produtos?linha=air-force-1', prod: p('air-force-1-07-white') },
       { nome: 'Dunk', sub: 'Low e Retro', link: '#/produtos?linha=dunk', prod: p('dunk-low-panda') },
-      { nome: 'Roupas', sub: 'Streetwear', link: '#/produtos?categoria=roupas', prod: p('moletom-canguru-vyro-motion'), roupa: true },
-      { nome: 'Acessórios', sub: 'Bonés, bolsas, meias', link: '#/produtos?categoria=acessorios', prod: p('bone-dad-hat-vyro'), roupa: true },
+      { nome: 'Roupas', sub: 'Tech, NOCTA, Club', link: '#/produtos?categoria=roupas', prod: p('jaqueta-nike-tech-fleece-windrunner'), roupa: true },
+      { nome: 'Acessórios', sub: 'Bonés, bolsas, meias', link: '#/produtos?categoria=acessorios', prod: p('bone-nike-club'), roupa: true },
     ].map(function (c) {
-      return '<a class="categoria' + (c.roupa ? ' categoria-roupa' : '') + '" href="' + c.link + '"><span><h3>' + c.nome + '</h3><small>' + c.sub + '</small></span>' + Art.produto(c.prod) + '</a>';
+      return '<a class="categoria' + (c.roupa ? ' categoria-roupa' : '') + '" href="' + c.link + '"><span><h3>' + c.nome + '</h3><small>' + c.sub + '</small></span><span class="categoria-foto">' + midia(c.prod) + '</span></a>';
     }).join('');
 
     const lancamentos = Core.filtrarProdutos(DADOS.produtos, { tag: 'lancamento' });
@@ -363,8 +404,8 @@
       grade(maisVendidos, ' data-etec="grid"') + '</div></section>' +
 
       '<section class="secao" style="padding-top:0"><div class="container banners-duplos">' +
-      '<a class="banner-promo" href="#/produtos?linha=air-force-1">' + Art.produto(p('air-force-1-07-preto')) + '<h3>Air Force 1</h3><p>O tênis mais vendido da história, em todas as cores.</p><span class="btn btn-lima btn-sm">Comprar</span></a>' +
-      '<a class="banner-promo banner-lima" href="#/produtos?categoria=roupas">' + Art.produto(p('jaqueta-corta-vento-vyro')) + '<h3>Streetwear VYRO</h3><p>Camisetas, moletons e corta-ventos para completar o fit.</p><span class="btn btn-sm">Ver coleção</span></a>' +
+      '<a class="banner-promo" href="#/produtos?linha=air-force-1"><span class="banner-texto"><h3>Air Force 1</h3><p>O tênis mais vendido da história: branco, preto e a collab NOCTA.</p><span class="btn btn-lima btn-sm">Comprar</span></span><span class="banner-foto">' + midia(p('air-force-1-07-black')) + '</span></a>' +
+      '<a class="banner-promo banner-lima" href="#/produtos?linha=nike-tech"><span class="banner-texto"><h3>Nike Tech Fleece</h3><p>Jaqueta Windrunner e calça jogger: o conjunto mais pedido do streetwear.</p><span class="btn btn-sm">Ver coleção</span></span><span class="banner-foto">' + midia(p('jaqueta-nike-tech-fleece-windrunner')) + '</span></a>' +
       '</div></section>' +
 
       '<section class="secao secao-cinza"><div class="container"><div class="cabecalho-secao"><div><h2 class="titulo-display">Ofertas do dia</h2>' +
@@ -537,12 +578,11 @@
       '<div class="container pagina-topo"><nav class="migalhas" aria-label="Você está em"><a href="#/">Início</a>/<a href="#/produtos?categoria=' + p.categoria + '">' + nomeCategoria(p.categoria) + '</a>/' +
       '<a href="#/produtos?linha=' + p.linha + '">' + nomeLinha(p.linha) + '</a>/<span>' + esc(p.nome) + '</span></nav></div>' +
       '<div class="container produto-pagina">' +
-      '<div class="galeria" data-etec="svg-produto"><div class="galeria-principal" id="galeria-principal"><span class="selos">' + selos(p) + '</span>' + Art.produto(p) + '</div>' +
+      '<div class="galeria" data-etec="svg-produto"><div class="galeria-principal" id="galeria-principal"><span class="selos">' + selos(p) + '</span>' + midia(p, { carregarJa: true }) + '</div>' +
       '<div class="galeria-miniaturas" role="tablist" aria-label="Fotos do produto">' +
-      '<button class="ativo" data-vista="lateral" aria-label="Vista lateral">' + Art.produto(p) + '</button>' +
-      '<button data-vista="espelho" aria-label="Vista do outro lado">' + Art.produto(p, { espelhar: true }) + '</button>' +
-      '<button class="mini-zoom" data-vista="zoom" aria-label="Detalhe">' + Art.produto(p) + '</button>' +
-      '<button class="mini-escuro" data-vista="escuro" aria-label="Fundo escuro">' + Art.produto(p) + '</button>' +
+      '<button class="ativo" data-vista="lateral" aria-label="Vista lateral">' + midia(p) + '</button>' +
+      '<button data-vista="espelho" aria-label="Vista do outro lado">' + midia(p, { espelhar: true }) + '</button>' +
+      '<button class="mini-zoom" data-vista="zoom" aria-label="Detalhe">' + midia(p) + '</button>' +
       '</div></div>' +
 
       '<div class="produto-info">' +
@@ -565,7 +605,7 @@
       '<div id="resultado-frete" aria-live="polite"></div></form>' +
 
       '<div class="detalhes"><details open><summary>Descrição</summary><p>' + esc(p.descricao) + '</p></details>' +
-      '<details><summary>Detalhes do produto</summary><ul><li>SKU: ' + p.sku + '</li><li>Linha: ' + nomeLinha(p.linha) + '</li><li>Categoria: ' + nomeCategoria(p.categoria) + '</li><li>Cor: ' + esc(p.cor) + '</li><li>Produto 100% original com nota fiscal (simulação)</li></ul></details>' +
+      '<details><summary>Detalhes do produto</summary><ul>' + (p.codigo ? '<li>Código de estilo Nike: ' + p.codigo + '</li>' : '') + '<li>SKU VYRO: ' + p.sku + '</li><li>Linha: ' + nomeLinha(p.linha) + '</li><li>Categoria: ' + nomeCategoria(p.categoria) + '</li><li>Cor: ' + esc(p.cor) + '</li><li>Produto 100% original com nota fiscal (simulação)</li></ul></details>' +
       '<details data-etec="cdc"><summary>Trocas e devoluções</summary><p>A primeira troca é grátis. Você pode desistir da compra em até 7 dias após o recebimento, conforme o art. 49 do Código de Defesa do Consumidor.</p></details></div>' +
       '</div></div>' +
 
@@ -585,8 +625,7 @@
             $$('.galeria-miniaturas button', raiz).forEach(function (x) { x.classList.toggle('ativo', x === b); });
             const v = b.dataset.vista;
             principal.classList.toggle('zoom', v === 'zoom');
-            principal.classList.toggle('escuro', v === 'escuro');
-            principal.innerHTML = '<span class="selos">' + selos(p) + '</span>' + Art.produto(p, { espelhar: v === 'espelho' });
+            principal.innerHTML = '<span class="selos">' + selos(p) + '</span>' + midia(p, { espelhar: v === 'espelho', carregarJa: true });
           });
         });
 
@@ -679,7 +718,7 @@
 
     const lista = itens.map(function (i) {
       const p = produtoPorId(i.id);
-      return '<article class="item-carrinho"><a class="card-imagem" href="#/produto/' + i.id + '">' + (p ? Art.produto(p) : '') + '</a><div>' +
+      return '<article class="item-carrinho"><a class="card-imagem" href="#/produto/' + i.id + '">' + (p ? midia(p) : '') + '</a><div>' +
         '<div class="item-topo"><div><a class="item-nome" href="#/produto/' + i.id + '">' + esc(i.nome) + '</a><div class="item-meta">' + esc(i.cor) + ' · Tamanho ' + esc(i.tamanho) + '</div></div>' +
         '<b>' + fmt(i.preco * i.qtd) + '</b></div>' +
         '<div class="item-rodape"><span class="qtd"><button type="button" data-qtd="-1" data-chave="' + i.chave + '" aria-label="Diminuir">−</button><span>' + i.qtd + '</span>' +
@@ -1100,6 +1139,107 @@
   }
 
   // ======================================================================
+  // VIEW: Fotos dos produtos (ferramenta para montar a apresentação)
+  // ======================================================================
+  function copiarTexto(texto, aviso) {
+    function alternativa() {
+      const campo = document.createElement('textarea');
+      campo.value = texto; document.body.appendChild(campo); campo.select();
+      try { document.execCommand('copy'); toast(aviso); } catch (e) { toast('Selecione e copie manualmente: ' + esc(texto), { tipo: 'erro' }); }
+      campo.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () { toast(aviso); }, alternativa);
+    } else alternativa();
+  }
+
+  function codigoFotosJs() {
+    const tudo = Object.assign({}, root.VYRO_FOTOS || {}, Store.armazenamento.ler('fotos', {}));
+    const linhas = Object.keys(tudo).map(function (id) { return "  '" + id + "': '" + String(tudo[id]).replace(/'/g, '%27') + "',"; });
+    return 'window.VYRO_FOTOS = {\n' + linhas.join('\n') + (linhas.length ? '\n' : '') + '};\n';
+  }
+
+  function viewFotos() {
+    const lista = DADOS.produtos;
+    const coladas = Store.armazenamento.ler('fotos', {});
+    const itens = lista.map(function (p) {
+      const google = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(p.busca);
+      return '<article class="foto-item" data-produto="' + p.id + '">' +
+        '<div class="card-imagem">' + midia(p, { carregarJa: true }) + '</div>' +
+        '<div class="foto-info"><div><b>' + esc(p.nome) + '</b> <span class="muted">' + esc(p.cor) + (p.codigo ? ' · ' + p.codigo : '') + '</span></div>' +
+        '<span class="status-foto" data-status>verificando…</span>' +
+        '<div class="botoes-linha"><a class="btn btn-lima btn-sm" href="' + google + '" target="_blank" rel="noopener">' + icone('busca') + ' Buscar foto</a>' +
+        '<button type="button" class="btn btn-contorno btn-sm" data-copiar="' + p.id + '.jpg">Copiar nome do arquivo</button></div>' +
+        '<code class="nome-arquivo">img/produtos/' + p.id + '.jpg</code>' +
+        '<form class="linha-form" data-link="' + p.id + '" novalidate><label class="sr-only" for="link-' + p.id + '">Endereço da imagem</label>' +
+        '<input class="input" id="link-' + p.id + '" type="url" placeholder="…ou cole o endereço da imagem (https://…)" value="' + esc(coladas[p.id] || '') + '">' +
+        '<button class="btn btn-sm" type="submit">Usar link</button></form></div></article>';
+    }).join('');
+
+    const html =
+      '<div class="container pagina-topo"><nav class="migalhas"><a href="#/">Início</a>/<span>Fotos dos produtos</span></nav>' +
+      '<h1 class="titulo-display">Fotos dos produtos</h1>' +
+      '<p class="muted" style="max-width:70ch;margin-top:8px">Página de apoio para montar a apresentação. Cada produto procura a foto na pasta <code>img/produtos</code>; enquanto ela não existir, a loja mostra uma ilustração.</p></div>' +
+      '<div class="container fotos-pagina">' +
+      '<ol class="fotos-passos">' +
+      '<li><b>Buscar foto</b> abre o Google Imagens já com o nome e o código do tênis.</li>' +
+      '<li>Clique com o botão direito na foto escolhida → <b>Salvar imagem como…</b></li>' +
+      '<li>Salve dentro da pasta <code>img/produtos</code> do projeto com o nome indicado (use <b>Copiar nome do arquivo</b>). Pode ser .jpg, .png ou .webp.</li>' +
+      '<li>Aperte <b>F5</b>. A foto aparece em todo o site, até sem internet.</li></ol>' +
+      '<div class="fotos-progresso" aria-live="polite"><span><b id="fotos-ok">0</b> de ' + lista.length + ' produtos com foto</span><div class="trilho"><div class="progresso" id="fotos-barra" style="width:0%"></div></div>' +
+      '<button class="btn btn-contorno btn-sm" type="button" id="recarregar-fotos">Verificar de novo (F5)</button></div>' +
+      '<div class="fotos-lista">' + itens + '</div>' +
+      '<section class="etapa" style="margin-top:32px"><h2><span>' + icone('codigo').replace('<svg ', '<svg style="width:16px;height:16px" ') + '</span>Levar os links para outro computador</h2>' +
+      '<p class="muted">Links colados acima ficam salvos só neste navegador. Para que funcionem em qualquer computador, copie o código abaixo e cole no arquivo <code>js/fotos.js</code> (no GitHub: abra o arquivo → ícone de lápis → cole → <b>Commit changes</b>). Links precisam de internet; arquivos na pasta não.</p>' +
+      '<pre class="codigo" id="codigo-fotos"></pre><div class="botoes-linha"><button class="btn btn-sm" type="button" id="copiar-codigo">Copiar código</button></div></section>' +
+      '</div>';
+
+    return {
+      titulo: 'Fotos dos produtos', html: html,
+      montar: function (raiz) {
+        function atualizarCodigo() { $('#codigo-fotos', raiz).innerHTML = realcar(codigoFotosJs()); }
+        function marcar(id, fonte) {
+          const item = raiz.querySelector('[data-produto="' + id + '"] [data-status]');
+          if (!item) return;
+          const tipo = fonte === 'svg' ? 'falta' : /^img\//.test(fonte) ? 'local' : 'link';
+          item.className = 'status-foto status-' + tipo;
+          item.textContent = tipo === 'falta' ? 'Sem foto — mostrando ilustração' : tipo === 'local' ? 'Foto na pasta ✓ (' + fonte.split('/').pop() + ')' : 'Foto por link ✓';
+          const total = Object.keys(fotoResolvida).filter(function (k) { return fotoResolvida[k] !== 'svg' && produtoPorId(k); }).length;
+          $('#fotos-ok', raiz).textContent = total;
+          $('#fotos-barra', raiz).style.width = (total / lista.length * 100) + '%';
+        }
+        function aoResolver(e) { marcar(e.detail.id, e.detail.fonte); }
+        document.addEventListener('vyro:foto', aoResolver);
+        Object.keys(fotoResolvida).forEach(function (id) { marcar(id, fotoResolvida[id]); });
+        atualizarCodigo();
+
+        raiz.addEventListener('click', function (e) {
+          const b = e.target.closest('[data-copiar]');
+          if (b) copiarTexto(b.dataset.copiar, 'Nome copiado: <b>' + esc(b.dataset.copiar) + '</b>');
+        });
+        $('#copiar-codigo', raiz).addEventListener('click', function () { copiarTexto(codigoFotosJs(), 'Código copiado. Cole no arquivo js/fotos.js.'); });
+        $('#recarregar-fotos', raiz).addEventListener('click', function () { location.reload(); });
+        $$('form[data-link]', raiz).forEach(function (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = form.dataset.link;
+            const url = $('input', form).value.trim();
+            const mapa = Store.armazenamento.ler('fotos', {});
+            if (url && !/^https?:\/\/\S+$/i.test(url)) { toast('Cole um endereço que comece com http:// ou https://', { tipo: 'erro' }); return; }
+            if (url) mapa[id] = url; else delete mapa[id];
+            Store.armazenamento.gravar('fotos', mapa);
+            delete fotoResolvida[id];
+            form.closest('.foto-item').querySelector('.card-imagem').innerHTML = midia(produtoPorId(id), { carregarJa: true });
+            atualizarCodigo();
+            toast(url ? 'Link salvo. Se a imagem não abrir, a loja volta para a foto da pasta ou a ilustração.' : 'Link removido.');
+          });
+        });
+        return function () { document.removeEventListener('vyro:foto', aoResolver); };
+      },
+    };
+  }
+
+  // ======================================================================
   // VIEW: 404
   // ======================================================================
   function view404() {
@@ -1119,6 +1259,7 @@
   rota(/^\/pedido\/([\w-]+)$/, viewPedido);
   rota(/^\/favoritos$/, viewFavoritos);
   rota(/^\/curso$/, viewCurso);
+  rota(/^\/fotos$/, viewFotos);
 
   // ======================================================================
   // Cabeçalho: contador, busca com sugestões, menu mobile
@@ -1149,7 +1290,7 @@
       if (termo.length < 2) { caixa.hidden = true; return; }
       const res = Core.filtrarProdutos(DADOS.produtos, { busca: termo }).slice(0, 5);
       caixa.innerHTML = res.length ? res.map(function (p) {
-        return '<a href="#/produto/' + p.id + '"><span class="mini">' + Art.produto(p) + '</span><span><b>' + esc(p.nome) + '</b><small>' + esc(p.cor) + ' · ' + fmt(p.preco) + '</small></span></a>';
+        return '<a href="#/produto/' + p.id + '"><span class="mini">' + midia(p) + '</span><span><b>' + esc(p.nome) + '</b><small>' + esc(p.cor) + ' · ' + fmt(p.preco) + '</small></span></a>';
       }).join('') : '<div class="vazio">Nada encontrado para “' + esc(termo) + '”</div>';
       caixa.hidden = false;
     });
@@ -1164,6 +1305,11 @@
     $('#logo-header').innerHTML = Art.logo();
     $('#logo-footer').innerHTML = Art.logo({ classe: 'logo-grande' });
     $('#ano').textContent = new Date().getFullYear();
+
+    // Carrinho/favoritos de uma versão antiga do catálogo: descarta o que não existe mais
+    Store.carrinho.itens.forEach(function (i) { if (!produtoPorId(i.id)) Store.carrinho.remover(i.chave); });
+    Store.salvarCarrinho();
+    Array.from(Store.favoritos).forEach(function (id) { if (!produtoPorId(id)) Store.alternarFavorito(id); });
 
     $$('form.busca, form.busca-mobile').forEach(montarBusca);
     atualizarContadores(false);

@@ -1,0 +1,13 @@
+FOTOS DOS PRODUTOS
+==================
+
+Salve aqui as fotos dos produtos, com o nome exato mostrado na página
+"Fotos dos produtos" do site (index.html#/fotos). Exemplos:
+
+  air-max-plus-deadpool.jpg
+  air-max-95-corteiz-honey-black.png
+  shox-tl-black.webp
+
+Formatos aceitos: .jpg, .png, .webp, .jpeg e .avif
+Depois de salvar, é só recarregar a página (F5).
+Se a foto de um produto não estiver aqui, o site mostra uma ilustração.

@@ -37,7 +37,7 @@ const MIME = {
 const SEGURANCA = {
   'Content-Security-Policy': [
     "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data:", "connect-src 'self' https://viacep.com.br",
+    "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: https:", "connect-src 'self' https://viacep.com.br",
     "frame-ancestors 'self'", "base-uri 'self'", "form-action 'self'",
   ].join('; '),
   'X-Content-Type-Options': 'nosniff',

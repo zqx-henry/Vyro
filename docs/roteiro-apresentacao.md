@@ -9,6 +9,7 @@
 ## Antes de começar (checklist)
 
 - [ ] Abrir o `index.html` no navegador (Chrome ou Edge) e apertar **F11** para tela cheia.
+- [ ] Conferir em **Fotos dos produtos** (rodapé) se todos os produtos estão com foto.
 - [ ] Zerar a demonstração: **Laboratório › Segurança › "Apagar todos os meus dados"** (limpa carrinho, favoritos e Modo Etec).
 - [ ] Testar a internet calculando um frete com o CEP `01001-000`. Sem internet, o site continua funcionando — o frete é estimado pela região do CEP.
 - [ ] Deixar à mão os dados de teste:
@@ -28,8 +29,8 @@
 ## 2. Navegando como cliente (2 minutos)
 
 1. **Página inicial:** mostre o carrossel de banners, as categorias (Air Max, Shox, Air Force 1, Dunk...) e os lançamentos.
-   > "Nenhum desses tênis é foto: todos foram **desenhados com código**, em SVG. Trocar a cor de um tênis é só mudar um código de cor."
-2. Clique no **Air Max Plus TN "Sunset"**.
+   > "Se uma foto não carregar, o site desenha o tênis sozinho com código (SVG). Assim a loja nunca fica com imagem quebrada."
+2. Clique no **Air Max Plus TN "Deadpool"**.
    - Clique em **Adicionar ao carrinho** sem escolher o tamanho → aparece o aviso. *"O sistema valida antes de deixar continuar."*
    - Escolha um tamanho (os riscados estão esgotados) e calcule o frete com o CEP do visitante.
    > "O site perguntou para um servidor dos Correios/ViaCEP qual é a cidade deste CEP, pela internet, e calculou o frete."
@@ -56,7 +57,7 @@
 | **Banco de Dados** | Clique nas consultas SQL; mostre "O SEU carrinho agora" | "Isso é SQL, a linguagem para conversar com bancos de dados." |
 | **Embarcados** | Arraste o controle do pé e veja o LCD e o LED | "Com Arduino dá para fazer um medidor de pé para a loja física." |
 | **Segurança** | Digite uma senha e veja a força e o hash | "O site nunca guarda sua senha, só essa 'impressão digital'." |
-| **Testes** | Clique em *Rodar testes* | "Antes de publicar, 39 testes conferem se tudo continua certo." |
+| **Testes** | Clique em *Rodar testes* | "Antes de publicar, 41 testes conferem se tudo continua certo." |
 | **Scrum & Kanban** | Arraste um cartão | "É assim que equipes de verdade organizam o trabalho." |
 | **Mobile** | Navegue no "celular" | "O mesmo site se adapta ao celular." |
 

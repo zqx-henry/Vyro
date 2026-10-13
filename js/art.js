@@ -294,9 +294,11 @@
       '<path d="M0 0 H9 L19 12 L9 24 H0 L10 12 Z"/><path d="M13 0 H22 L32 12 L22 24 H13 L23 12 Z" opacity=".55"/></g>';
   }
 
-  function textoVyro(cor, x, y, tam) {
+  function textoVyro(cor, x, y, tam, conteudo) {
+    const t = String(conteudo || 'VYRO').replace(/[<>&"]/g, '');
+    const tamanho = Math.min(tam, Math.round(tam * 4.6 / Math.max(4, t.length)));
     return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Archivo, Arial Black, Impact, sans-serif" font-weight="900" ' +
-      'font-style="italic" font-size="' + tam + '" letter-spacing="-1" fill="' + cor + '">VYRO</text>';
+      'font-style="italic" font-size="' + tamanho + '" letter-spacing="-1" fill="' + cor + '">' + t + '</text>';
   }
 
   const ROUPAS = {
@@ -305,7 +307,7 @@
       return '<ellipse cx="150" cy="276" rx="90" ry="7" fill="#000" opacity=".12"/>' +
         '<path d="' + d + '" fill="' + c.base + '"/>' +
         '<path d="M110 50 C124 60 138 64 150 64 C162 64 176 60 190 50" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5"/>' +
-        textoVyro(c.estampa, 150, 150, 46) + simbolo(c.estampa, 134, 162, 1) + contorno(d);
+        (c.texto ? textoVyro(c.estampa, 150, 160, 46, c.texto) : simbolo(c.estampa, 134, 150, 1)) + contorno(d);
     },
     moletom: function (c) {
       const d = 'M96 60 C104 40 126 26 150 26 C174 26 196 40 204 60 L250 78 L278 214 L244 222 L226 132 L226 266 L74 266 L74 132 L56 222 L22 214 L50 78 Z';
@@ -314,7 +316,7 @@
         '<path d="M112 72 C118 52 134 42 150 42 C166 42 182 52 188 72 C176 86 124 86 112 72 Z" fill="#000" opacity=".2"/>' +
         '<path d="M138 84 L134 128 M162 84 L166 128" stroke="' + c.detalhe + '" stroke-width="3" stroke-linecap="round"/>' +
         '<path d="M98 196 H202 L214 244 H86 Z" fill="#000" opacity=".12"/>' +
-        simbolo(c.estampa, 126, 140, 1.5) +
+        (c.texto ? textoVyro(c.estampa, 150, 172, 40, c.texto) : simbolo(c.estampa, 126, 140, 1.5)) +
         '<rect x="74" y="252" width="152" height="14" fill="#000" opacity=".12"/>' + contorno(d);
     },
     jaqueta: function (c) {
@@ -325,7 +327,7 @@
         '<path d="M252 74 L200 50 L180 120 L228 150 L246 224 L280 216 Z" fill="' + c.recorte + '"/>' +
         '<path d="M150 50 V266" stroke="' + c.detalhe + '" stroke-width="3" stroke-dasharray="4 3"/>' +
         '<rect x="70" y="250" width="160" height="16" fill="#000" opacity=".2"/>' +
-        simbolo(c.detalhe, 168, 96, 0.9) + contorno(d);
+        contorno(d);
     },
     bermuda: function (c) {
       const d = 'M66 60 H234 L254 230 L164 240 L150 130 L136 240 L46 230 Z';
@@ -334,7 +336,17 @@
         '<rect x="66" y="60" width="168" height="22" fill="#000" opacity=".25"/>' +
         '<path d="M142 82 L136 108 M158 82 L164 108" stroke="' + c.detalhe + '" stroke-width="3" stroke-linecap="round"/>' +
         '<path d="M60 150 L82 150 M240 150 L218 150" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>' +
-        simbolo(c.detalhe, 68, 196, 0.8) + contorno(d);
+        contorno(d);
+    },
+    calca: function (c) {
+      const d = 'M92 30 H208 L226 272 L166 278 L150 120 L134 278 L74 272 Z';
+      return '<ellipse cx="150" cy="288" rx="90" ry="6" fill="#000" opacity=".12"/>' +
+        '<path d="' + d + '" fill="' + c.base + '"/>' +
+        '<rect x="92" y="30" width="116" height="18" fill="#000" opacity=".25"/>' +
+        '<path d="M144 48 L140 74 M156 48 L160 74" stroke="' + c.detalhe + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M88 120 L106 170 M212 120 L194 170" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>' +
+        '<rect x="74" y="258" width="60" height="14" fill="#000" opacity=".25"/><rect x="166" y="262" width="60" height="14" fill="#000" opacity=".25"/>' +
+        contorno(d);
     },
     bone: function (c) {
       const d = 'M60 180 C60 110 100 70 150 70 C200 70 240 110 240 180 Z';
@@ -343,7 +355,7 @@
         '<path d="' + d + '" fill="' + c.base + '"/>' +
         '<path d="M150 70 V178 M104 80 C94 120 96 150 100 180 M196 80 C206 120 204 150 200 180" stroke="#fff" stroke-opacity=".12" stroke-width="2" fill="none"/>' +
         '<circle cx="150" cy="72" r="6" fill="' + c.base + '" stroke="#fff" stroke-opacity=".2"/>' +
-        simbolo(c.detalhe, 128, 118, 1.4) + contorno(d);
+        '<path d="M124 136 C140 150 166 148 186 124 C170 136 150 140 124 136 Z" fill="' + c.detalhe + '"/>' + contorno(d);
     },
     bolsa: function (c) {
       const d = 'M60 120 H240 Q256 120 256 136 V236 Q256 252 240 252 H60 Q44 252 44 236 V136 Q44 120 60 120 Z';
@@ -353,7 +365,7 @@
         '<path d="' + d + '" fill="' + c.base + '"/>' +
         '<path d="M44 160 H256" stroke="' + c.detalhe + '" stroke-width="4"/>' +
         '<rect x="96" y="186" width="108" height="40" rx="8" fill="#000" opacity=".25"/>' +
-        textoVyro(c.detalhe, 150, 216, 26) + contorno(d);
+        textoVyro(c.detalhe, 150, 216, 26, c.texto) + contorno(d);
     },
     meias: function (c) {
       function meia(dx, cor, faixa) {

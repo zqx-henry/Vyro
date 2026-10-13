@@ -140,6 +140,15 @@
       { grupo: 'Catálogo', nome: 'Bubble Sort termina ordenado', fn: function () { const p = core.bubbleSortPassos([5, 3, 8, 1]); igual(p[p.length - 1].estado, [1, 3, 5, 8]); } },
       { grupo: 'Catálogo', nome: 'todo produto tem SKU único', fn: function () { const s = dados.produtos.map(function (p) { return p.sku; }); igual(new Set(s).size, s.length); } },
 
+      // ----- Fotos -----
+      { grupo: 'Fotos', nome: 'procura a foto local na pasta img/produtos', fn: function () { igual(core.fontesFoto('dunk-low-panda')[0], 'img/produtos/dunk-low-panda.jpg'); } },
+      {
+        grupo: 'Fotos', nome: 'link colado tem prioridade sobre o arquivo local', fn: function () {
+          const f = core.fontesFoto('x', { navegador: 'https://a.com/1.jpg', projeto: 'https://b.com/2.jpg' });
+          igual(f.slice(0, 3), ['https://a.com/1.jpg', 'https://b.com/2.jpg', 'img/produtos/x.jpg']);
+        }
+      },
+
       // ----- Embarcados -----
       { grupo: 'Embarcados', nome: 'pé de 26,5 cm calça 40', fn: function () { igual(core.tamanhoPorPe(26.5), 40); } },
       { grupo: 'Embarcados', nome: 'medida fora da faixa retorna null', fn: function () { igual(core.tamanhoPorPe(10), null); } },

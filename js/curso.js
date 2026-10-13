@@ -35,7 +35,7 @@
         {
           codigo: 'I.5', nome: 'Design Digital', horas: 32,
           aprende: ['Imagens vetoriais e bitmap', 'Cores RGB, CMYK e hexadecimal', 'Tipografia, Gestalt e logotipos', 'Prototipação de interfaces'],
-          naVyro: { texto: 'Identidade visual (#111111, #FFFFFF, #C7FF3D), logotipo e todos os tênis desenhados em SVG.', rota: '#/' }
+          naVyro: { texto: 'Identidade visual (#111111, #FFFFFF, #C7FF3D), logotipo, fotos dos produtos e ilustrações SVG de reserva.', rota: '#/' }
         },
         {
           codigo: 'I.6', nome: 'Programação Web I', horas: 80,
@@ -132,7 +132,7 @@
         {
           codigo: 'III.7', nome: 'Desenvolvimento de Sistemas II', horas: 32,
           aprende: ['Boas práticas, refatoração e programação em par', 'Testes unitários, de integração e de usabilidade', 'Qualidade de software (CMMI, MPS.br) e UX'],
-          naVyro: { texto: '39 testes automatizados que rodam no navegador e no terminal.', rota: '#/laboratorio/testes' }
+          naVyro: { texto: '41 testes automatizados que rodam no navegador e no terminal.', rota: '#/laboratorio/testes' }
         },
         {
           codigo: 'III.8', nome: 'Desenvolvimento do TCC', horas: 48,
@@ -180,9 +180,9 @@
       codigo: '.grade-produtos {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fill, minmax(220px, 1fr));\n  gap: 20px;\n}'
     },
     'svg-produto': {
-      comps: ['I.5', 'I.2'], titulo: 'Tênis desenhados com código (SVG)',
-      texto: 'Nenhum tênis desta loja é foto: todos são vetores SVG gerados por funções JavaScript. A mesma silhueta recebe paletas diferentes — trocar a cor de um produto é mudar um código hexadecimal.',
-      codigo: "VyroArt.produto({\n  modelo: 'tn',\n  arte: {\n    gradiente: ['#FFC21A', '#FF5A1F', '#6A1B9A'],\n    ondas: '#111111'\n  }\n});"
+      comps: ['I.5', 'I.6'], titulo: 'Fotos (bitmap) com plano B em vetor (SVG)',
+      texto: 'As fotos dos produtos são imagens bitmap (JPG, PNG ou WebP): cada pixel guarda uma cor. Se uma foto não carregar, o JavaScript troca a imagem por um desenho em SVG, que é vetorial e não perde qualidade ao ampliar. Bitmap x vetor é conteúdo de Design Digital; o evento de erro da imagem é Programação Web.',
+      codigo: "<img src=\"img/produtos/air-max-95-og-neon.jpg\">\n\n// se a foto falhar, entra o plano B:\ndocument.addEventListener('error', (e) => {\n  const img = e.target;\n  img.outerHTML = VyroArt.produto(produto); // SVG\n}, true);"
     },
     'banco-produto': {
       comps: ['I.3', 'II.3', 'III.2'], titulo: 'De onde vêm os produtos?',
