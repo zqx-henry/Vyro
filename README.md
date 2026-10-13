@@ -14,18 +14,27 @@ Tudo foi montado seguindo o **Plano de Curso nº 560 do Centro Paula Souza** (3 
 
 ## Como abrir (escolha um jeito)
 
-### 1. Direto no navegador — sem instalar nada (recomendado para a apresentação)
-1. No GitHub, clique em **Code → Download ZIP** e extraia a pasta.
-2. Dê dois cliques em **`index.html`**. Pronto!
+Primeiro baixe o projeto: no GitHub, clique em **Code → Download ZIP** e extraia a pasta.
 
-Funciona **até sem internet**: só a busca de endereço pelo CEP precisa de rede (e, sem rede, o frete é
-estimado pela faixa do CEP).
+### 1. Localhost com um clique (recomendado)
+- **Windows:** dê dois cliques em **`iniciar.bat`**.
+- **Mac/Linux:** rode `sh iniciar.sh` no terminal.
 
-### 2. Com o servidor Node.js (mostra o back-end e a API REST)
-Precisa do [Node.js](https://nodejs.org) 18 ou mais novo. No terminal, dentro da pasta:
+O navegador abre sozinho em **http://localhost:3000**. A janela preta também mostra um endereço
+como `http://192.168.x.x:3000`: quem estiver na **mesma rede Wi-Fi** (o celular dos visitantes, por exemplo)
+consegue abrir a loja por ele. Se a porta 3000 estiver ocupada, o servidor usa a 3001, 3002...
+
+O atalho usa o [Node.js](https://nodejs.org) (18 ou mais novo). Se o computador não tiver Node, ele tenta o
+Python; se não tiver nenhum dos dois, abre o `index.html` direto.
+
+### 2. Direto no navegador — sem instalar nada
+Dê dois cliques em **`index.html`**. Funciona **até sem internet**: só a busca de endereço pelo CEP precisa
+de rede (e, sem rede, o frete é estimado pela faixa do CEP). Só a API do Laboratório fica desligada.
+
+### Comandos no terminal
 
 ```bash
-npm start          # abre em http://localhost:3000
+npm start          # servidor em http://localhost:3000
 npm test           # roda os testes automatizados (unitários + API)
 ```
 
@@ -89,6 +98,7 @@ Roteiro completo, com falas e perguntas frequentes: [`docs/roteiro-apresentacao.
 
 ```
 index.html              → "casca" da aplicação (cabeçalho, rodapé, Modo Etec)
+iniciar.bat / .sh       → liga o localhost com um clique
 manifest.webmanifest    → permite instalar como app (PWA)
 css/style.css           → identidade visual e layout responsivo
 js/data.js              → catálogo (24 produtos, estoque por tamanho)

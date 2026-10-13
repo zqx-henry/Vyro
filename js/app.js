@@ -1198,7 +1198,8 @@
     });
 
     // Dentro do "celular" do Laboratório (iframe) a loja aparece limpa
-    const embutido = window.self !== window.top;
+    // (marcado pelo parâmetro ?embed no endereço do iframe)
+    const embutido = /[?&]embed\b/.test(location.search);
     if (embutido) document.body.classList.add('embutido');
 
     // Aviso de cookies (LGPD)

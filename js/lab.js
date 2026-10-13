@@ -565,7 +565,7 @@
     html: function () {
       return '<h2 class="titulo-display">Mobile <span class="lima">first</span></h2>' +
         '<p class="intro">Mais da metade das compras on-line é feita pelo celular. Por isso a VYRO foi pensada primeiro para telas pequenas. Ao lado, a própria loja rodando dentro de um "celular" — dá para navegar nele!</p>' + chips(['II.5', 'III.4', 'I.6']) +
-        '<div class="lab-grade"><div class="caixa-lab" style="background:transparent;border:0;padding:0"><div class="celular"><iframe src="index.html#/" title="VYRO no celular" loading="lazy"></iframe></div></div>' +
+        '<div class="lab-grade"><div class="caixa-lab" style="background:transparent;border:0;padding:0"><div class="celular"><iframe src="index.html?embed=1#/" title="VYRO no celular" loading="lazy"></iframe></div></div>' +
         '<div class="caixa-lab"><h3>Como o mesmo site vira "app"</h3><ul style="color:#cfcfcf;margin:0;padding-left:18px;display:grid;gap:10px;font-size:.92rem">' +
         '<li><b class="lima">Media queries:</b> o CSS muda o layout conforme a largura da tela (menu vira gaveta, vitrine em 2 colunas).</li>' +
         '<li><b class="lima">Manifesto PWA:</b> o arquivo <code>manifest.webmanifest</code> permite "instalar" a VYRO na tela inicial do celular.</li>' +

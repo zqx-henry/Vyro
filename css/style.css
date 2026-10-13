@@ -109,7 +109,7 @@ code, pre { font-family: var(--fonte-mono); }
 @keyframes correr { to { transform: translateX(-50%); } }
 
 /* ---------- 5. Cabeçalho ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--preto); color: var(--branco); border-bottom: 1px solid #222; }
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--preto); color: var(--branco); border-bottom: 1px solid #222; }
 .header-linha { display: flex; align-items: center; gap: 12px; height: var(--topo); }
 .logo { display: inline-flex; align-items: center; gap: 8px; }
 .logo-simbolo { width: 34px; height: 26px; }
@@ -508,7 +508,7 @@ code, pre { font-family: var(--fonte-mono); }
 
 /* ---------- 14. Laboratório ---------- */
 .lab { padding: 32px 0 64px; }
-.abas-lab { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin: 20px 0; position: sticky; top: var(--topo); z-index: 5; background: var(--preto); padding-top: 10px; }
+.abas-lab { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin: 20px 0; position: sticky; top: calc(var(--topo) + env(safe-area-inset-top, 0px)); z-index: 5; background: var(--preto); padding-top: 10px; }
 .abas-lab button span { font-family: var(--fonte-mono); font-size: .72rem; opacity: .7; margin-left: 4px; }
 .painel-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; animation: surgir .3s ease; }
 @keyframes surgir { from { opacity: 0; transform: translateY(8px); } }
@@ -618,7 +618,7 @@ code, pre { font-family: var(--fonte-mono); }
 
 /* ---------- 16. Modo Etec ---------- */
 .btn-modo-etec {
-  position: fixed; left: 16px; bottom: 16px; z-index: 110; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
+  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 110; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
   border-radius: 999px; border: 2px solid var(--lima); background: var(--preto); color: var(--branco); font-weight: 800; font-size: .84rem;
   box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s;
 }

@@ -108,11 +108,46 @@ const servidor = http.createServer(async (req, res) => {
   return servirArquivo(req, res, url.pathname);
 });
 
-if (require.main === module) {
-  servidor.listen(PORTA, () => {
-    console.log(`\n  VYRO Store rodando em  http://localhost:${PORTA}`);
-    console.log(`  API de exemplo:        http://localhost:${PORTA}/api/produtos?linha=shox\n`);
+// Endereços IPv4 desta máquina na rede local (Wi-Fi / cabo)
+function enderecosRede() {
+  const lista = [];
+  Object.values(require('os').networkInterfaces()).forEach((placas) => {
+    (placas || []).forEach((p) => { if (p.family === 'IPv4' && !p.internal) lista.push(p.address); });
   });
+  return lista;
 }
+
+function abrirNavegador(url) {
+  const { exec } = require('child_process');
+  const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`;
+  exec(cmd, () => { /* se não conseguir abrir, o endereço já está no terminal */ });
+}
+
+function iniciar(porta, tentativas) {
+  const aoFalhar = (e) => {
+    servidor.removeListener('listening', aoOuvir);
+    if (e.code === 'EADDRINUSE' && tentativas > 0) {
+      console.log(`  A porta ${porta} já está em uso, tentando a ${porta + 1}...`);
+      return iniciar(porta + 1, tentativas - 1);
+    }
+    console.error('  Não foi possível iniciar o servidor:', e.message);
+    process.exit(1);
+  };
+  const aoOuvir = () => {
+    servidor.removeListener('error', aoFalhar);
+    const local = `http://localhost:${porta}`;
+    console.log('\n  ✔ VYRO Store no ar!');
+    console.log(`\n    Neste computador:     ${local}`);
+    enderecosRede().forEach((ip) => console.log(`    Na mesma rede Wi-Fi:  http://${ip}:${porta}`));
+    console.log(`\n    API de exemplo:       ${local}/api/produtos?linha=shox`);
+    console.log('\n  Para desligar, feche esta janela ou aperte Ctrl + C.\n');
+    if (process.argv.includes('--abrir')) abrirNavegador(local);
+  };
+  servidor.once('error', aoFalhar);
+  servidor.once('listening', aoOuvir);
+  servidor.listen(porta);
+}
+
+if (require.main === module) iniciar(PORTA, 10);
 
 module.exports = servidor;
